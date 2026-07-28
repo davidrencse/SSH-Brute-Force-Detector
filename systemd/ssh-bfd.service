@@ -1,0 +1,18 @@
+[Unit]
+Description=SSH brute-force detector
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ssh-bfd -c /etc/ssh-bfd/config.ini run
+Restart=on-failure
+RestartSec=5
+User=root
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/ssh-bfd /var/log/ssh-bfd
+ReadOnlyPaths=/var/log/auth.log /var/log/secure
+
+[Install]
+WantedBy=multi-user.target

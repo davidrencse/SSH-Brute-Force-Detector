@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssh-brute-force-detector"
+version = "1.0.0"
+description = "Monitor SSH authentication logs and safely respond to brute-force attacks."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+ssh-bfd = "ssh_bfd.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ssh_bfd*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
